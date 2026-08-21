@@ -64,6 +64,7 @@ runs:
       shell: bash
       run: |
         export STACK="${{ inputs.stack-prefix }}-${{ inputs.stack-name }}"
+        export SWARM_STACK="${{ inputs.stack-prefix }}-${{ inputs.stack-name }}-infra"
 
         docker stack config -c "${{ inputs.docker-stack-file }}"
 
@@ -81,6 +82,6 @@ runs:
         --opt encrypted \
         ${STACK}_infra-net
         docker network ls
-        docker stack deploy --detach="${{ inputs.detach }}" --with-registry-auth -c "${{ inputs.docker-stack-file }}" "${STACK}"
+        docker stack deploy --detach="${{ inputs.detach }}" --with-registry-auth -c "${{ inputs.docker-stack-file }}" "${SWARM_STACK}"
         docker stack ls
-        docker stack ps "${STACK}" --no-trunc
+        docker stack ps "${SWARM_STACK}" --no-trunc
